@@ -15,19 +15,18 @@ class FlaskrTestCase(unittest.TestCase):
 
     def test_msg_with_output(self):
         rv = self.app.get('/?output=json')
-        self.assertEqual(b'{ "imie":"Mateusz", "msg":"Hello World!"}', rv.data)
+        expected = b'{"imie": "Mateusz", "msg": "Hello World!"}'
+        self.assertEqual(expected, rv.data)
 
     def test_msg_with_xml(self):
         rv = self.app.get('/?output=xml')
         expected = (
-            b'<greetings>\n'
-            b'\t<name>Mateusz</name>\n'
-            b'\t<msg>Hello World!</msg>\n'
-            b'</greetings>\n'
+            b'<greetings><name>Mateusz</name>'
+            b'<msg>Hello World!</msg></greetings>'
         )
         self.assertEqual(expected, rv.data)
 
     def test_msg_with_name_and_output(self):
         rv = self.app.get('/?name=apolonia&output=json')
-        expected = b'{ "imie":"apolonia", "msg":"Hello World!"}'
+        expected = b'{"imie": "apolonia", "msg": "Hello World!"}'
         self.assertEqual(expected, rv.data)
