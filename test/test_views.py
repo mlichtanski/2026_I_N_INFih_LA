@@ -26,3 +26,8 @@ class FlaskrTestCase(unittest.TestCase):
             b'</greetings>\n'
         )
         self.assertEqual(expected, rv.data)
+
+    def test_msg_with_name_and_output(self):
+        rv = self.app.get('/?name=apolonia&output=json')
+        expected = b'{ "imie":"apolonia", "msg":"Hello World!"}'
+        self.assertEqual(expected, rv.data)
